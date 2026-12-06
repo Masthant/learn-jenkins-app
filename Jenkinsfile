@@ -2,6 +2,11 @@ pipeline {
     agent any
 
     stages {
+        //  This is single line comment
+        /*  This is multi-line comment
+            It can span multiple lines
+        */
+        /*
         stage('Build') {
             agent {
                 docker {
@@ -20,6 +25,7 @@ pipeline {
                 '''
             }
         }
+        */
         stage('Test') {
             agent {
                 docker {
@@ -30,6 +36,8 @@ pipeline {
             steps {
                 sh '''
                     test -f build/index.html  
+                    npm ci
+                    #npm --version
                     npm test
                 '''
             }
