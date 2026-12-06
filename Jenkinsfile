@@ -52,8 +52,10 @@ pipeline {
             steps {
                 sh '''
                     #npm ci
-                    npm install -g serve
-                    serve -s build
+                    #npm install -g serve
+                    npm install serve
+                    node_modules/.bin/serve -s build
+                    #serve -s build
                     npx playwright test
                 '''
             }
