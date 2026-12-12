@@ -110,6 +110,7 @@ pipeline {
 
             steps {
                 sh '''
+                    sleep 10
                     npx playwright test  --reporter=html
                 '''
             }
