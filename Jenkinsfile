@@ -20,6 +20,7 @@ pipeline {
                 }
             }
             steps {
+                cleanWs()
                 sh '''                    
                     ls -la
                     node --version
