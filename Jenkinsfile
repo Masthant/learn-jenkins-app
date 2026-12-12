@@ -21,11 +21,12 @@ pipeline {
             }
             steps {
                 sh '''
+                    echo 'small changes '
                     ls -la
                     node --version
                     npm --version
                     npm ci
-                    #npm run build
+                    npm run build
                     ls -la
                 '''
             }
@@ -92,7 +93,7 @@ pipeline {
                     node_modules/.bin/netlify --version
                     echo "Deploying to Netlify site ID: $NETLIFY_SITE_ID"
                     node_modules/.bin/netlify status
-                    node_modules/.bin/netlify deploy --dir=build --prod --site=$NETLIFY_SITE_ID --auth=$NETLIFY_AUTH_TOKEN
+                    node_modules/.bin/netlify deploy --dir=build --prod
                 '''
             }
         }
