@@ -20,7 +20,6 @@ pipeline {
                 }
             }
             steps {
-                cleanWs()
                 sh '''                    
                     ls -la
                     npm install serve
