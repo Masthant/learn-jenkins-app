@@ -1,5 +1,9 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:22'
+        }
+    }
 
     environment {
         NETLIFY_SITE_ID = 'd24cd2be-0154-497b-a34e-3f77543e8a86'
@@ -9,12 +13,7 @@ pipeline {
     stages {
 
         stage('Build') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
-                    reuseNode true
-                }
-            }
+
             steps {
                 sh '''
                     ls -la
@@ -30,12 +29,6 @@ pipeline {
         stage('Tests') {
             parallel {
                 stage('Unit tests') {
-                    agent {
-                        docker {
-                            image 'node:18-alpine'
-                            reuseNode true
-                        }
-                    }
 
                     steps {
                         sh '''
@@ -77,12 +70,6 @@ pipeline {
         }
 
         stage('Deploy') {
-            agent {
-                docker {
-                    image 'node:18-alpine'
-                    reuseNode true
-                }
-            }
             steps {
                 sh '''
                     npm install netlify-cli
