@@ -23,6 +23,7 @@ pipeline {
                 cleanWs()
                 sh '''                    
                     ls -la
+                    npm install serve
                     node --version
                     npm --version
                     npm ci
