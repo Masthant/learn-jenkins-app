@@ -24,7 +24,7 @@ pipeline {
                     ls -la
                     node --version
                     npm --version
-                    #npm ci
+                    npm ci
                     npm run build
                     ls -la
                 '''
@@ -41,9 +41,6 @@ pipeline {
                     }            
                     steps {
                         sh '''
-                            #test -f build/index.html  
-                            #npm ci
-                            #npm --version
                             npm test
                         '''
                     }
@@ -62,9 +59,6 @@ pipeline {
                     }            
                     steps {
                         sh '''
-                            #npm ci
-                            #npm install -g serve
-                            #serve -s build                    
                             npm install serve
                             node_modules/.bin/serve -s build &
                             sleep 10
