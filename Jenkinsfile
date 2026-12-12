@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        NETLIFY_SITE_ID = 'd24cd2be-0154-497b-a34e-3f77543e8a86'
+    }
+
     stages {
         //  This is single line comment
         /*  This is multi-line comment
@@ -85,6 +89,7 @@ pipeline {
                 sh '''
                     npm install netlify-cli -g
                     node_modules/.bin/netlify --version
+                    echo "Deploying to Netlify site ID: $NETLIFY_SITE_ID"
                 '''
             }
         }
