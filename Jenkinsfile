@@ -28,7 +28,7 @@ pipeline {
                     npm ci
                     npm run build
                     ls -la
-                    echo "Build completed successfully"
+                    echo "-1 Build completed successfully"
                 '''
             }
         }
